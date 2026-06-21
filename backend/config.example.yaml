@@ -1,0 +1,25 @@
+# Backend configuration reference.
+# Prefer environment variables (see ../.env.example); this file documents available keys.
+
+database_url: ""          # DATABASE_URL
+direct_url: ""            # DIRECT_URL
+jwt_secret: ""            # JWT_SECRET — required in production
+jwt_algorithm: HS256
+jwt_expire_hours: 72
+jwt_refresh_expire_days: 30
+cors_origins: "http://localhost:3000"
+upload_dir: uploads
+sentry_dsn: ""
+environment: development  # ENVIRONMENT — Sentry / observability label
+app_env: production       # APP_ENV — seed admin only when set to "development"
+seed_admin_password: ""   # SEED_ADMIN_PASSWORD — dev only
+cron_secret: ""           # CRON_SECRET — protects POST /api/internal/time-capsules/process
+smtp_host: ""              # SMTP_HOST
+smtp_port: 587              # SMTP_PORT
+smtp_user: ""               # SMTP_USER
+smtp_password: ""           # SMTP_PASSWORD
+smtp_from: ""               # SMTP_FROM
+app_public_url: "http://localhost:3000"  # APP_PUBLIC_URL — links in notification emails
+llm_api_key: ""           # LLM_API_KEY — OpenAI-compatible key for constellation stories
+llm_base_url: "https://api.openai.com/v1"  # LLM_BASE_URL
+llm_model: "gpt-4o-mini"   # LLM_MODEL

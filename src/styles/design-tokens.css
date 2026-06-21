@@ -1,0 +1,146 @@
+/**
+ * Stellar Memories — Design Tokens
+ * Consumed via var(--token-name). Theme switches via html[data-theme].
+ * See docs/ui-spec.md — do not add unregistered hex colors in UI code.
+ */
+
+:root,
+html[data-theme="dark"] {
+  /* Colors — surfaces */
+  --color-bg: #030014;
+  --color-bg-elevated: #0a0520;
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --color-surface-hover: rgba(255, 255, 255, 0.08);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Colors — text roles (one token per role — see docs/ui-spec.md) */
+  --color-fg: #f0eeff;
+  --color-fg-muted: rgba(240, 238, 255, 0.62);
+  --color-fg-subtle: rgba(240, 238, 255, 0.45);
+  --text-primary: var(--color-fg);
+  --text-secondary: var(--color-fg-muted);
+  --text-tertiary: var(--color-fg-subtle);
+  --text-accent: #a78bfa;
+  --text-accent-warm: #fbbf24;
+  --text-danger: #fb7185;
+
+  /* Colors — brand */
+  --color-primary: #7c3aed;
+  --color-primary-hover: #8b5cf6;
+  --color-primary-fg: #ffffff;
+  --color-accent: #a78bfa;
+  --color-accent-glow: rgba(167, 139, 250, 0.35);
+  --color-accent-pink: #f9a8d4;
+
+  /* Semantic */
+  --color-success: #34d399;
+  --color-error: #fb7185;
+  --color-warning: #fbbf24;
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 16px;
+
+  /* Spacing — 4px grid + semantic names */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --space-page-x: 1.5rem;
+  --space-page-x-sm: 3rem;
+  --space-section: 2rem;
+  --space-card: 1rem;
+  --space-inline: 0.5rem;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-glass-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-glass-inset-bottom: inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 450ms;
+
+  /* Toast */
+  --toast-bg: color-mix(in srgb, var(--color-bg-elevated) 88%, transparent);
+  --toast-fg: var(--color-fg);
+  --toast-border: var(--glass-border);
+  --toast-shadow: var(--shadow-glass), var(--shadow-glass-inset-top);
+
+  /* Scrollbar */
+  --scrollbar-thumb: rgba(255, 255, 255, 0.15);
+  --scrollbar-thumb-hover: rgba(251, 191, 36, 0.55);
+
+  /* Z-index scale */
+  --z-base: 0;
+  --z-sticky-header: 20;
+  --z-reading-bar: 30;
+  --z-dropdown: 40;
+  --z-modal: 50;
+  --z-toast: 70;
+  --z-lightbox: 100;
+  --z-skip-link: 10000;
+
+  /* Safe area — bottom offsets */
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --offset-bottom-floating: max(1rem, var(--safe-area-bottom));
+  --offset-bottom-fab: calc(var(--offset-bottom-floating) + 3.5rem);
+
+  /* Legacy aliases (backward compat) */
+  --background: var(--color-bg);
+  --foreground: var(--color-fg);
+  --accent: var(--color-accent);
+  --accent-glow: var(--color-accent-glow);
+  --muted-fg: var(--color-fg-muted);
+}
+
+html[data-theme="light"] {
+  --color-bg: #f4f0ff;
+  --color-bg-elevated: #ebe4ff;
+  --color-surface: rgba(255, 255, 255, 0.78);
+  --color-surface-hover: rgba(255, 255, 255, 0.92);
+  --color-border: rgba(26, 16, 51, 0.12);
+  --color-border-strong: rgba(26, 16, 51, 0.2);
+
+  --color-fg: #1a1033;
+  --color-fg-muted: rgba(26, 16, 51, 0.68);
+  --color-fg-subtle: rgba(26, 16, 51, 0.48);
+  --text-accent: #7c3aed;
+
+  --color-primary: #6d28d9;
+  --color-primary-hover: #7c3aed;
+  --color-primary-fg: #ffffff;
+  --color-accent: #7c3aed;
+  --color-accent-glow: rgba(124, 58, 237, 0.22);
+
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(0, 0, 0, 0.12);
+  --glass-blur: 20px;
+
+  --shadow-glass: 0 8px 20px -6px rgba(0, 0, 0, 0.1);
+  --shadow-glass-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-glass-inset-bottom: inset 0 -1px 0 rgba(26, 16, 51, 0.06);
+
+  --scrollbar-thumb: rgba(26, 16, 51, 0.18);
+  --scrollbar-thumb-hover: rgba(124, 58, 237, 0.45);
+
+  --background: var(--color-bg);
+  --foreground: var(--color-fg);
+  --accent: var(--color-accent);
+  --accent-glow: var(--color-accent-glow);
+  --muted-fg: var(--color-fg-muted);
+}
